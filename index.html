@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="绿野苗木基地自育自销：香樟、桂花、银杏、紫薇、红叶石楠等绿化苗木与红豆杉经济苗木，规格齐全，支持实地看苗、全国发货。">
+<title>绿野苗木基地 — 绿化苗木·红豆杉 批发直销</title>
+<style>
+:root{
+  --canvas:#F7F5EF;
+  --surface:#FFFFFF;
+  --ink:#1C2A1E;
+  --ink-2:#57685A;
+  --line:#E4DFD2;
+  --accent:#2E6B3F;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E7F0E6;
+  --price:#B4631F;
+  --deep:#16341F;
+  --deep-ink:#EAF2E9;
+  --radius:10px;
+  --radius-lg:16px;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --space-1:8px; --space-2:16px; --space-3:24px; --space-4:40px; --space-5:64px; --space-6:96px;
+  --focus:#2E6B3F;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--canvas); color:var(--ink);
+  font-family:var(--font); font-size:16px; line-height:1.7;
+  overflow-x:hidden;
+}
+img{max-width:100%; height:auto; display:block}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--focus); outline-offset:2px; border-radius:4px;
+}
+.wrap{max-width:1120px; margin:0 auto; padding-inline:clamp(16px,4vw,32px)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky; top:0; z-index:20;
+  background:rgba(247,245,239,.94); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.head-bar{
+  display:flex; align-items:center; gap:var(--space-2);
+  padding-block:10px;
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.01em; white-space:nowrap}
+.brand svg{flex:none}
+.site-nav{margin-left:auto; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{
+  display:block; padding:8px 12px; text-decoration:none; color:var(--ink);
+  font-size:14.5px; white-space:nowrap; border-radius:8px;
+}
+.site-nav a:hover{background:var(--accent-soft)}
+.head-call{
+  flex:none; display:inline-flex; align-items:center; gap:6px;
+  background:var(--accent); color:var(--accent-ink); text-decoration:none;
+  font-weight:700; font-size:14.5px; padding:8px 16px; border-radius:999px;
+}
+.head-call:hover{background:#275D36}
+
+/* ---------- hero ---------- */
+.hero{position:relative; background:var(--deep); color:var(--deep-ink)}
+.hero-media{position:relative; min-height:clamp(420px,62vh,600px); display:flex; align-items:flex-end}
+.hero-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.hero-media::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(15,32,20,.28) 0%,rgba(15,32,20,.12) 40%,rgba(15,32,20,.78) 100%);
+}
+.hero-text{position:relative; z-index:1; width:100%; padding-block:clamp(32px,6vw,64px)}
+.hero-tag{
+  display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+  border-radius:999px; padding:4px 14px; font-size:13.5px; letter-spacing:.04em; margin-bottom:14px;
+}
+.hero h1{
+  margin:0 0 12px; font-size:clamp(30px,5.4vw,52px); line-height:1.18;
+  letter-spacing:-.02em; font-weight:800; color:#fff; text-wrap:balance;
+}
+.hero p.lead{
+  margin:0 0 24px; max-width:560px; font-size:clamp(15.5px,1.6vw,18px);
+  color:rgba(255,255,255,.92);
+}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 24px; border-radius:999px; font-size:15.5px; font-weight:700;
+  text-decoration:none; border:1px solid transparent; cursor:pointer;
+}
+.btn-solid{background:var(--price); color:#fff}
+.btn-solid:hover{background:#A25617}
+.btn-ghost{border-color:rgba(255,255,255,.6); color:#fff; background:rgba(255,255,255,.08)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- stats band ---------- */
+.stats{background:var(--surface); border-bottom:1px solid var(--line)}
+.stats-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:var(--space-2); padding-block:var(--space-3);
+}
+.stat{text-align:center; padding:6px}
+.stat b{display:block; font-size:clamp(24px,3vw,32px); font-weight:800; letter-spacing:-.01em; color:var(--accent)}
+.stat span{font-size:13.5px; color:var(--ink-2)}
+
+/* ---------- sections ---------- */
+.section{padding-block:var(--space-6)}
+.section-alt{background:var(--surface); border-block:1px solid var(--line)}
+.sec-head{margin-bottom:var(--space-4); max-width:640px}
+.sec-head h2{margin:0 0 8px; font-size:clamp(24px,3.4vw,34px); letter-spacing:-.02em; line-height:1.25}
+.sec-head p{margin:0; color:var(--ink-2)}
+.kicker{
+  display:inline-block; color:var(--accent); font-weight:700; font-size:13.5px;
+  letter-spacing:.08em; margin-bottom:8px;
+}
+
+/* ---------- variety filter & cards ---------- */
+.filter-bar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:var(--space-3)}
+.filter-bar button{
+  font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;
+  padding:8px 18px; border-radius:999px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink);
+}
+.filter-bar button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.filter-bar button:not([aria-pressed="true"]):hover{border-color:var(--accent); color:var(--accent)}
+.cards{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:var(--space-3);
+}
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+  overflow:hidden; display:flex; flex-direction:column;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .25s;
+}
+.card:hover{transform:translateY(-3px); box-shadow:0 10px 28px rgba(28,42,30,.10)}
+.card figure{margin:0; aspect-ratio:4/3; overflow:hidden}
+.card figure img{width:100%; height:100%; object-fit:cover; transition:transform .4s cubic-bezier(.2,.7,.3,1)}
+.card:hover figure img{transform:scale(1.04)}
+.card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; flex:1}
+.card-top{display:flex; align-items:center; gap:8px}
+.card h3{margin:0; font-size:17.5px; letter-spacing:-.01em}
+.card-tag{
+  font-size:12px; font-weight:700; color:var(--price);
+  border:1px solid #E8C9A8; background:#FBF3E8; padding:1px 8px; border-radius:999px; white-space:nowrap;
+}
+.card-desc{margin:0; font-size:14px; color:var(--ink-2)}
+.card-spec{margin:0; font-size:13.5px; color:var(--ink-2)}
+.card-spec b{color:var(--ink); font-weight:600}
+.card-price{margin-top:auto; padding-top:10px; border-top:1px dashed var(--line);
+  display:flex; align-items:baseline; gap:6px}
+.card-price .p{font-size:21px; font-weight:800; color:var(--price); letter-spacing:-.01em}
+.card-price .u{font-size:13px; color:var(--ink-2)}
+.card-empty{display:none; padding:var(--space-4); text-align:center; color:var(--ink-2);
+  border:1px dashed var(--line); border-radius:var(--radius-lg); background:var(--surface)}
+.no-item .cards{display:none}
+.no-item .card-empty{display:block}
+
+/* ---------- price table ---------- */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:560px}
+caption{
+  text-align:left; font-weight:700; font-size:15.5px; padding:16px 20px 4px; caption-side:top;
+}
+thead th{
+  text-align:left; font-size:13.5px; color:var(--ink-2); font-weight:600;
+  padding:12px 20px; border-bottom:1px solid var(--line); background:#FBFAF6; white-space:nowrap;
+}
+tbody td{padding:12px 20px; border-bottom:1px solid var(--line); font-size:15px; white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#FAF8F2}
+td.price,th.price{text-align:right; font-weight:700; color:var(--price)}
+.table-note{margin:12px 4px 0; font-size:13.5px; color:var(--ink-2)}
+
+/* ---------- base (图文并置) ---------- */
+.base-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:var(--space-4); align-items:center}
+.base-photos{display:grid; gap:var(--space-2)}
+.base-photos figure{margin:0; border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--line)}
+.base-photos figcaption{font-size:13px; color:var(--ink-2); padding:8px 14px; background:var(--surface)}
+.assurance{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+.assurance li{display:flex; gap:12px; align-items:flex-start}
+.assurance .ico{
+  flex:none; width:38px; height:38px; border-radius:10px; background:var(--accent-soft);
+  display:grid; place-items:center; color:var(--accent);
+}
+.assurance b{display:block; font-size:15.5px}
+.assurance span{font-size:14px; color:var(--ink-2)}
+
+/* ---------- steps ---------- */
+.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--space-3); counter-reset:step}
+.step{
+  position:relative; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius-lg); padding:20px 20px 18px;
+}
+.step::before{
+  counter-increment:step; content:counter(step,decimal-leading-zero);
+  font-size:13px; font-weight:800; color:var(--accent); letter-spacing:.06em;
+}
+.step b{display:block; margin:6px 0 4px; font-size:16px}
+.step p{margin:0; font-size:14px; color:var(--ink-2)}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:var(--space-4)}
+.contact-list{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+.contact-list li{display:flex; gap:14px; align-items:flex-start; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--radius-lg); padding:16px 18px}
+.contact-list .ico{flex:none; width:40px; height:40px; border-radius:10px; background:var(--accent-soft);
+  display:grid; place-items:center; color:var(--accent)}
+.contact-list b{display:block; font-size:15.5px}
+.contact-list span,.contact-list a{font-size:15px; color:var(--ink); text-decoration:none}
+.contact-list a:hover{text-decoration:underline}
+.contact-aside{
+  background:var(--deep); color:var(--deep-ink); border-radius:var(--radius-lg);
+  padding:clamp(24px,4vw,40px); display:flex; flex-direction:column; justify-content:center; gap:14px;
+}
+.contact-aside h3{margin:0; font-size:clamp(20px,2.6vw,26px); color:#fff; letter-spacing:-.01em}
+.contact-aside p{margin:0; font-size:15px; color:rgba(255,255,255,.85)}
+.wx-btn{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
+  background:#fff; color:var(--deep); border:none; border-radius:999px;
+  font-family:inherit; font-size:15.5px; font-weight:700; padding:12px 26px; cursor:pointer;
+}
+.wx-btn:hover{background:#E8F0E4}
+.wx-tip{font-size:13px; color:rgba(255,255,255,.66)}
+
+/* ---------- footer ---------- */
+.site-foot{background:#122818; color:rgba(255,255,255,.62); padding-block:var(--space-4); font-size:13.5px}
+.foot-bar{display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:center}
+.site-foot a{color:rgba(255,255,255,.62)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .base-grid,.contact-grid{grid-template-columns:1fr}
+  .head-call span{display:none}
+  .head-call{padding:8px 12px}
+  .section{padding-block:var(--space-5)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card,.card figure img{transition:none}
+}
+@media print{
+  .site-head,.hero-cta,.filter-bar,.wx-btn,.head-call{display:none!important}
+  body{background:#fff; font-size:12.5px}
+  .hero{color:#12281A; background:none}
+  .hero-media::after{background:none}
+  .hero h1,.hero p.lead{color:#12281A}
+  .card,.step,.contact-list li,.contact-aside{border:1px solid #ccc; box-shadow:none}
+  a{color:inherit; text-decoration:none}
+  .section{padding-block:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-bar">
+    <a class="brand" href="#top" style="text-decoration:none;color:inherit" aria-label="绿野苗木基地 首页">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 22V12" stroke="#2E6B3F" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 13C12 8 8.5 5 3.5 5 3.5 10 7 13 12 13Z" fill="#2E6B3F"/>
+        <path d="M12 10C12 6.2 15 3.5 19.5 3.5 19.5 7.5 16.5 10 12 10Z" fill="#6FA848"/>
+      </svg>
+      绿野苗木基地
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#varieties">在售品种</a>
+      <a href="#spec">报价参考</a>
+      <a href="#base">基地实力</a>
+      <a href="#process">采购流程</a>
+      <a href="#contact">联系看苗</a>
+    </nav>
+    <a class="head-call" href="tel:+8613800008888">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span>138-0000-8888</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <img src="https://s.coze.cn/image/oGSvd7vcZkE/" alt="绿野苗木基地全景：整齐的香樟、桂花苗木与育苗大棚" width="2848" height="1600" loading="eager">
+      <div class="hero-text wrap">
+        <span class="hero-tag">自育自销 · 基地直发</span>
+        <h1 id="hero-title">一棵好苗，<br>从源头基地开始</h1>
+        <p class="lead">主营香樟、桂花、银杏、紫薇、红叶石楠等绿化苗木与红豆杉经济苗木。规格齐全、明码标价，支持实地看苗、全国发货。</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#spec">查看报价参考</a>
+          <a class="btn btn-ghost" href="tel:+8613800008888">电话询价</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据带 -->
+  <section class="stats" aria-label="基地概况">
+    <div class="wrap stats-grid">
+      <div class="stat"><b class="num">1200 亩</b><span>基地面积</span></div>
+      <div class="stat"><b class="num">80 万株</b><span>在圃苗木</span></div>
+      <div class="stat"><b class="num">60+</b><span>主营品种</span></div>
+      <div class="stat"><b class="num">3000+</b><span>合作工程与苗商</span></div>
+    </div>
+  </section>
+
+  <!-- 在售品种 -->
+  <section class="section" id="varieties" aria-labelledby="varieties-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">HOT VARIETIES</span>
+        <h2 id="varieties-title">当季在售品种</h2>
+        <p>以下为当前热销品种与参考价，全部基地自育，起苗前可视频验苗。价格随季节与行情浮动，实际以当日报价为准。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按用途筛选品种">
+        <button type="button" data-filter="all" aria-pressed="true">全部品种</button>
+        <button type="button" data-filter="road" aria-pressed="false">行道绿化</button>
+        <button type="button" data-filter="flower" aria-pressed="false">观花闻香</button>
+        <button type="button" data-filter="yard" aria-pressed="false">庭院经济</button>
+      </div>
+
+      <div class="cards" id="card-grid">
+        <article class="card" data-cat="yard">
+          <figure>
+            <img src="https://s.coze.cn/image/pWJqrWXf2Iw/" alt="曼地亚红豆杉盆栽苗，红果点缀深绿叶片" width="2304" height="1728" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><h3>曼地亚红豆杉</h3><span class="card-tag">热销</span></div>
+            <p class="card-desc">四季常绿，雌株挂红果，净化空气，庭院与阳台经济树种首选。</p>
+            <p class="card-spec">规格：<b>营养钵苗 高30–50cm</b></p>
+            <p class="card-price"><span class="p num">¥3.50</span><span class="u">/棵 起</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="road">
+          <figure>
+            <img src="https://s.coze.cn/image/Sl7b7W0SZXo/" alt="苗圃中树干笔直、树冠圆润的香樟树苗" width="2304" height="1728" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><h3>香樟</h3></div>
+            <p class="card-desc">常绿行道树主力品种，树形挺拔，移植成活率高，市政绿化大量使用。</p>
+            <p class="card-spec">规格：<b>米径 6–10cm</b></p>
+            <p class="card-price"><span class="p num">¥120</span><span class="u">/棵 起</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="flower">
+          <figure>
+            <img src="https://s.coze.cn/image/uIC8YWmqY0/" alt="营养钵金桂苗，翠绿叶片点缀金黄桂花" width="2304" height="1728" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><h3>金桂</h3></div>
+            <p class="card-desc">秋季金花满树、浓香四溢，小区与庭院绿化经典品种。</p>
+            <p class="card-spec">规格：<b>地径 5–8cm</b></p>
+            <p class="card-price"><span class="p num">¥180</span><span class="u">/棵 起</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="flower">
+          <figure>
+            <img src="https://s.coze.cn/image/0qTPwe4HERE/" alt="开满粉紫色花朵的紫薇树苗" width="2304" height="1728" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><h3>紫薇（百日红）</h3></div>
+            <p class="card-desc">夏季花期长达百日，花色艳丽，耐修剪，行道与庭院皆宜。</p>
+            <p class="card-spec">规格：<b>地径 4–6cm</b></p>
+            <p class="card-price"><span class="p num">¥90</span><span class="u">/棵 起</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="road">
+          <figure>
+            <img src="https://s.coze.cn/image/NEHwYoKJW4g/" alt="黑色营养钵中的银杏苗，扇形叶片金黄" width="2304" height="1728" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><h3>银杏</h3></div>
+            <p class="card-desc">落叶大乔木，适应性强，秋叶金黄，行道树与庭院树种两相宜。</p>
+            <p class="card-spec">规格：<b>米径 5–8cm</b></p>
+            <p class="card-price"><span class="p num">¥90</span><span class="u">/棵 起</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="road">
+          <figure>
+            <img src="https://s.coze.cn/image/taVgfCDYHRA/" alt="苗圃田垄中嫩红新叶的红叶石楠苗" width="2304" height="1728" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><h3>红叶石楠</h3></div>
+            <p class="card-desc">春秋两季嫩叶鲜红，绿篱色块首选，耐修剪、见效快。</p>
+            <p class="card-spec">规格：<b>高 60–100cm</b></p>
+            <p class="card-price"><span class="p num">¥2.80</span><span class="u">/棵 起</span></p>
+          </div>
+        </article>
+      </div>
+      <p class="card-empty">该分类下暂无展示品种，欢迎电话或微信咨询更多在圃苗木。</p>
+    </div>
+  </section>
+
+  <!-- 报价参考 -->
+  <section class="section section-alt" id="spec" aria-labelledby="spec-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">PRICE LIST</span>
+        <h2 id="spec-title">报价参考</h2>
+        <p>常销规格摘录，量大可议。表格可左右滑动查看全部列。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>热门品种规格价格参考表</caption>
+          <thead>
+            <tr>
+              <th scope="col">品种</th>
+              <th scope="col">规格</th>
+              <th scope="col">单位</th>
+              <th scope="col" class="price">参考单价</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>香樟</td><td class="num">米径 6 cm</td><td>棵</td><td class="price num">¥120</td></tr>
+            <tr><td>香樟</td><td class="num">米径 8 cm</td><td>棵</td><td class="price num">¥180</td></tr>
+            <tr><td>香樟</td><td class="num">米径 10 cm</td><td>棵</td><td class="price num">¥280</td></tr>
+            <tr><td>金桂</td><td class="num">地径 5 cm</td><td>棵</td><td class="price num">¥180</td></tr>
+            <tr><td>金桂</td><td class="num">地径 6 cm</td><td>棵</td><td class="price num">¥260</td></tr>
+            <tr><td>金桂</td><td class="num">地径 8 cm</td><td>棵</td><td class="price num">¥450</td></tr>
+            <tr><td>银杏</td><td class="num">米径 5 cm</td><td>棵</td><td class="price num">¥90</td></tr>
+            <tr><td>银杏</td><td class="num">米径 8 cm</td><td>棵</td><td class="price num">¥320</td></tr>
+            <tr><td>曼地亚红豆杉</td><td class="num">高 30–50 cm 营养钵</td><td>棵</td><td class="price num">¥3.50</td></tr>
+            <tr><td>红叶石楠</td><td class="num">高 60–80 cm</td><td>棵</td><td class="price num">¥2.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">以上为产地参考价，不含运费与检疫费用；工程量大、长期合作另有优惠，实际价格以电话或微信当日报价为准。</p>
+    </div>
+  </section>
+
+  <!-- 基地实力 -->
+  <section class="section" id="base" aria-labelledby="base-title">
+    <div class="wrap base-grid">
+      <div class="base-photos">
+        <figure>
+          <img src="https://s.coze.cn/image/EWvut8Doib8/" alt="现代化育苗大棚内整齐的穴盘幼苗与喷雾灌溉" width="2304" height="1728" loading="lazy">
+          <figcaption>标准化育苗大棚：穴盘育苗、水肥一体化管理</figcaption>
+        </figure>
+        <figure>
+          <img src="https://s.coze.cn/image/0R401jZsa1o/" alt="工人正在苗圃起苗、打包带土球树苗准备发货" width="2304" height="1728" loading="lazy">
+          <figcaption>当天起苗、当天装车：带土球发货，全程保湿</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="sec-head">
+          <span class="kicker">OUR NURSERY</span>
+          <h2 id="base-title">基地直供，四个放心</h2>
+          <p>从育苗、管护到起苗、装车全部自有团队完成，没有中间商，出圃苗木与看样一致。</p>
+        </div>
+        <ul class="assurance">
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><b>品种纯正</b><span>母本自采、自繁自育，品种不符包退换。</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 3h6v4H9zM5 7h14l-1.5 13a2 2 0 0 1-2 1.8h-7A2 2 0 0 1 6.5 20L5 7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <div><b>检疫合格</b><span>随车提供产地检疫合格证，跨省调运无忧。</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 8h13v9H3zM16 11h3l2 3v3h-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="18.5" r="1.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="1.6" stroke="currentColor" stroke-width="2"/></svg></span>
+            <div><b>物流直达</b><span>对接全国苗木专线与冷链，保湿打浆包装，路损我们担。</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-3-8-6.2-8-10a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 11c0 3.8-4 7-8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <div><b>种活算数</b><span>提供种植技术指导，定期回访长势，成活率有跟踪。</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 采购流程 -->
+  <section class="section section-alt" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">HOW TO BUY</span>
+        <h2 id="process-title">采购流程，四步到货</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>选苗询价</b><p>电话或微信说明品种、规格、数量，获取当日报价与在圃照片。</p></div>
+        <div class="step"><b>验苗确认</b><p>可实地看苗、可视频选苗，确认规格与土球标准后签订订单。</p></div>
+        <div class="step"><b>起苗包装</b><p>按订单当天起苗，带土球、打浆保湿，附检疫合格证明。</p></div>
+        <div class="step"><b>物流送达</b><p>苗木专线发运、全程可查，到场后提供种植与养护指导。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="sec-head">
+          <span class="kicker">CONTACT</span>
+          <h2 id="contact-title">来基地看苗，先聊两句</h2>
+          <p>报上品种与数量，当天回复价格与在圃实拍；到基地看苗，专人接待。</p>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <div><b>电话 / 短信</b><a href="tel:+8613800008888">138-0000-8888</a><span>（微信同号）</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <div><b>微信号</b><span id="wx-no" class="num">lvyenursery</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4-3-8-6.2-8-10a8 8 0 1 1 16 0c0 3.8-4 7-8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="2"/></svg></span>
+            <div><b>基地地址</b><span>××省××市××县苗木之乡（导航"绿野苗木基地"）</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <div><b>看苗时间</b><span>每天 7:00–18:00，节假日不休，建议提前一天预约</span></div>
+          </li>
+        </ul>
+      </div>
+      <aside class="contact-aside" aria-label="快速联系">
+        <h3>今天问价，明天起苗</h3>
+        <p>在圃苗木即看即起，工程单可分批供苗。加微信发品种清单，当天回报价单。</p>
+        <button class="wx-btn" type="button" id="copy-wx">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="2"/></svg>
+          一键复制微信号
+        </button>
+        <span class="wx-tip" id="wx-tip" role="status" aria-live="polite"></span>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-bar">
+    <span>© 2026 绿野苗木基地 · 自育自销 · 产地直发</span>
+    <span>苗木价格随行情浮动，以当日报价为准</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  try{
+    /* 品种筛选 */
+    var bar=document.querySelector('.filter-bar');
+    var grid=document.getElementById('card-grid');
+    var emptyTip=document.querySelector('.card-empty');
+    if(bar&&grid){
+      var cards=grid.querySelectorAll('.card');
+      bar.addEventListener('click',function(e){
+        var btn=e.target.closest('button[data-filter]');
+        if(!btn)return;
+        bar.querySelectorAll('button').forEach(function(b){
+          b.setAttribute('aria-pressed',b===btn?'true':'false');
+        });
+        var key=btn.getAttribute('data-filter'),shown=0;
+        cards.forEach(function(c){
+          var hit=(key==='all')||c.getAttribute('data-cat')===key;
+          c.style.display=hit?'':'none';
+          if(hit)shown++;
+        });
+        if(emptyTip){
+          grid.parentElement.classList.toggle('no-item',shown===0);
+        }
+      });
+    }
+
+    /* 页内锚点平滑滚动 */
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var id=a.getAttribute('href').slice(1);
+        var t=document.getElementById(id);
+        if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+      });
+    });
+
+    /* 复制微信号 */
+    var wxBtn=document.getElementById('copy-wx');
+    var tip=document.getElementById('wx-tip');
+    if(wxBtn&&tip){
+      wxBtn.addEventListener('click',function(){
+        var wx=(document.getElementById('wx-no')||{}).textContent||'';
+        function ok(){tip.textContent='已复制：'+wx+'，去微信粘贴添加即可';}
+        function fail(){tip.textContent='复制失败，请手动添加微信号：'+wx;}
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(wx).then(ok).catch(fail);
+        }else{
+          try{
+            var ta=document.createElement('textarea');
+            ta.value=wx;ta.style.position='fixed';ta.style.opacity='0';
+            document.body.appendChild(ta);ta.select();
+            document.execCommand('copy');document.body.removeChild(ta);ok();
+          }catch(err){fail();}
+        }
+      });
+    }
+  }catch(err){/* 脚本异常时页面静态内容仍完整可读 */}
+})();
+</script>
+</body>
+</html>

@@ -25,7 +25,9 @@
   --focus:#2E6B3F;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:76px}
+a,button{-webkit-tap-highlight-color:transparent}
 body{
   margin:0; background:var(--canvas); color:var(--ink);
   font-family:var(--font); font-size:16px; line-height:1.7;
@@ -36,7 +38,7 @@ a{color:var(--accent)}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
   outline:2px solid var(--focus); outline-offset:2px; border-radius:4px;
 }
-.wrap{max-width:1120px; margin:0 auto; padding-inline:clamp(16px,4vw,32px)}
+.wrap{--pad:clamp(16px,4vw,32px); max-width:1120px; margin:0 auto; padding-inline:var(--pad)}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- header ---------- */
@@ -233,9 +235,27 @@ td.price,th.price{text-align:right; font-weight:700; color:var(--price)}
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   .base-grid,.contact-grid{grid-template-columns:1fr}
-  .head-call span{display:none}
-  .head-call{padding:8px 12px}
   .section{padding-block:var(--space-5)}
+  section[id]{scroll-margin-top:104px}
+  /* 头部两行：品牌+电话一行，导航通栏横滑 */
+  .head-bar{flex-wrap:wrap; row-gap:4px; padding-block:8px}
+  .brand{flex:1 1 auto}
+  .head-call{margin-left:auto; padding:8px 12px}
+  .head-call span{display:none}
+  .site-nav{order:3; flex-basis:100%; margin-inline:calc(var(--pad)*-1); padding-inline:var(--pad)}
+  .site-nav a{padding:10px 12px}
+  .hero-media{min-height:clamp(380px,56vh,520px)}
+  .hero-cta .btn{flex:1 1 auto; justify-content:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr); gap:12px; padding-block:var(--space-2)}
+  .stat b{font-size:24px}
+  /* 报价表收窄内边距，小屏少滑动 */
+  thead th,tbody td{padding:10px 12px}
+  caption{padding:12px 14px 2px}
+  .foot-bar{justify-content:center; text-align:center}
+}
+@media (max-width:380px){
+  .filter-bar button{padding:8px 14px}
+  .btn{padding:12px 20px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
